@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azier Proxy | Azier Productions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg-primary:#0a0a0f;--bg-secondary:#151520;--glass-bg:rgba(20,20,35,0.6);--glass-border:rgba(255,255,255,0.1);--glass-highlight:rgba(255,255,255,0.05);--text-primary:#fff;--text-secondary:#a0a0b0;--accent-primary:#667eea;--accent-secondary:#764ba2;--glow-color:rgba(102,126,234,0.5);--header-height:80px;--sidebar-width:260px;--border-radius:20px;--transition-normal:0.3s ease;--blur-medium:20px}[data-theme=light]{--bg-primary:#f0f2f5;--bg-secondary:#e8eaf0;--glass-bg:rgba(255,255,255,0.7);--glass-border:rgba(0,0,0,0.08);--glass-highlight:rgba(255,255,255,0.5);--text-primary:#1a1a2e;--text-secondary:#4a4a5a;--glow-color:rgba(102,126,234,0.3)}[data-theme=aurora]{--bg-primary:#051015;--bg-secondary:#0a1a25;--accent-primary:#00d4aa;--accent-secondary:#00a8e8;--glow-color:rgba(0,212,170,0.5)}[data-theme=galaxy]{--bg-primary:#1a0a2e;--bg-secondary:#2d1b4e;--accent-primary:#b967ff;--accent-secondary:#ff6b9d;--glow-color:rgba(185,103,255,0.5)}[data-theme=midnight]{--bg-primary:#000510;--bg-secondary:#001025;--accent-primary:#0096ff;--accent-secondary:#00c6ff;--glow-color:rgba(0,150,255,0.5)}[data-theme=sunset]{--bg-primary:#1a0f0a;--bg-secondary:#2d1f15;--accent-primary:#ff6b35;--accent-secondary:#f7931e;--glow-color:rgba(255,107,53,0.5)}*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);min-height:100vh;overflow-x:hidden;line-height:1.6;transition:all .5s}::selection{background:var(--accent-primary);color:#fff}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:var(--bg-secondary);border-radius:4px}::-webkit-scrollbar-thumb{background:var(--glass-border);border-radius:4px;border:2px solid var(--bg-secondary)}::-webkit-scrollbar-thumb:hover{background:var(--accent-primary)}#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none}.gradient-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at 20% 80%,var(--accent-primary) 0%,transparent 50%),radial-gradient(circle at 80% 20%,var(--accent-secondary) 0%,transparent 50%);opacity:.12;filter:blur(120px);animation:gradientMove 20s ease infinite;pointer-events:none}@keyframes gradientMove{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.95)}}.glass-header{position:fixed;top:0;left:0;right:0;height:var(--header-height);background:var(--glass-bg);backdrop-filter:blur(var(--blur-medium));-webkit-backdrop-filter:blur(var(--blur-medium));border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;padding:0 40px;z-index:100}.brand{display:flex;align-items:center;gap:15px}.brand-logo{width:45px;height:45px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;box-shadow:0 4px 15px var(--glow-color)}.brand-title{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}.brand-subtitle{font-size:.8rem;color:var(--text-secondary);font-weight:500}.header-controls{display:flex;gap:12px}.glass-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--border-radius);color:var(--text-primary);font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:all var(--transition-normal);position:relative;overflow:hidden}.glass-btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:radial-gradient(circle,var(--accent-primary),transparent);transform:translate(-50%,-50%);transition:width .6s,height .6s;border-radius:50%;opacity:.3}.glass-btn:hover::before{width:300px;height:300px}.glass-btn:hover{border-color:var(--accent-primary);transform:translateY(-2px);box-shadow:0 8px 25px var(--glow-color)}.glass-btn.icon-only{width:44px;height:44px;padding:0;border-radius:50%}.layout{display:flex;min-height:100vh;padding-top:var(--header-height)}.glass-sidebar{position:fixed;left:0;top:var(--header-height);width:var(--sidebar-width);height:calc(100vh - var(--header-height));background:var(--glass-bg);backdrop-filter:blur(var(--blur-medium));-webkit-backdrop-filter:blur(var(--blur-medium));border-right:1px solid var(--glass-border);display:flex;flex-direction:column;padding:20px 0;z-index:90;overflow-y:auto}.nav-section{padding:0 15px;margin-bottom:25px}.nav-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:#6a6a7a;padding:0 15px;margin-bottom:10px}.nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:12px 15px;margin-bottom:5px;background:transparent;border:1px solid transparent;border-radius:12px;color:var(--text-secondary);font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:all .2s;position:relative}.nav-item::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:0;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:0 3px 3px 0;transition:height .3s}.nav-item:hover{background:var(--glass-highlight);color:var(--text-primary)}.nav-item.active{background:var(--glass-bg);border-color:var(--glass-border);color:var(--text-primary)}.nav-item.active::before{height:60%}.nav-icon{font-size:1.3rem;width:30px;text-align:center}.sidebar-footer{margin-top:auto;padding:20px;text-align:center;border-top:1px solid var(--glass-border)}.made-by{font-size:.85rem;color:var(--text-secondary);font-weight:500}.version{font-size:.75rem;color:#6a6a7a;margin-top:5px}.main-content{flex:1;margin-left:var(--sidebar-width);padding:30px 40px;min-height:calc(100vh - var(--header-height))}.tool-container{max-width:1400px;margin:0 auto;height:calc(100vh - var(--header-height) - 60px)}.glass-card{background:var(--glass-bg);backdrop-filter:blur(var(--blur-medium));-webkit-backdrop-filter:blur(var(--blur-medium));border:1px solid var(--glass-border);border-radius:30px;padding:30px;margin-bottom:20px;transition:all var(--transition-normal);position:relative;overflow:hidden}.glass-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 40%,var(--glass-highlight) 50%,transparent 60%);transform:rotate(45deg) translateX(-100%);transition:transform .8s;pointer-events:none}.glass-card:hover::before{transform:rotate(45deg) translateX(100%)}.glass-card:hover{border-color:var(--glass-border);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px var(--glow-color)}.tool-header{margin-bottom:20px}.tool-header h2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;margin-bottom:5px}.tool-desc{color:var(--text-secondary);font-size:.95rem}.mode-selector{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}.mode-btn{padding:10px 20px;background:transparent;border:1px solid var(--glass-border);border-radius:12px;color:var(--text-secondary);font-family:inherit;font-size:.9rem;cursor:pointer;transition:all .2s}.mode-btn:hover{border-color:var(--accent-primary);color:var(--text-primary)}.mode-btn.active{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-color:transparent;color:#fff;box-shadow:0 4px 15px var(--glow-color)}textarea{width:100%;min-height:120px;padding:15px;background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:16px;color:var(--text-primary);font-size:1rem;resize:vertical;transition:all .3s;font-family:inherit}textarea:focus{outline:none;border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--glow-color)}.input-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}.copy-btn{width:100%;padding:16px;margin-top:15px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border:none;border-radius:16px;color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;transition:all .3s}.copy-btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px var(--glow-color)}.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;margin-top:20px}.stat-box{background:var(--glass-highlight);border:1px solid var(--glass-border);border-radius:16px;padding:20px;text-align:center;transition:all .3s}.stat-box:hover{border-color:var(--accent-primary);transform:translateY(-3px);box-shadow:0 10px 30px var(--glow-color)}.stat-value{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.stat-label{font-size:.85rem;color:var(--text-secondary);margin-top:5px}.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:1000;opacity:0;transition:opacity .3s;padding:20px}.modal-overlay.show{display:flex;opacity:1}.modal{width:100%;max-width:600px;max-height:85vh;overflow-y:auto;transform:scale(0.95);transition:transform .3s}.modal-overlay.show .modal{transform:scale(1)}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;padding-bottom:20px;border-bottom:1px solid var(--glass-border)}.modal-header h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem}.close-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-primary);cursor:pointer;transition:all .2s}.close-btn:hover{background:rgba(237,66,69,0.2);border-color:#ed4245;transform:rotate(90deg)}.setting-group{margin-bottom:25px}.setting-group label{display:block;font-weight:600;margin-bottom:12px;color:var(--text-primary)}.setting-options{display:flex;flex-wrap:wrap;gap:10px}.option-btn{padding:10px 18px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;color:var(--text-secondary);font-family:inherit;font-size:.9rem;cursor:pointer;transition:all .2s}.option-btn:hover{border-color:var(--accent-primary);color:var(--text-primary)}.option-btn.active{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-color:transparent;color:#fff;box-shadow:0 4px 15px var(--glow-color)}input[type=range]{width:100%;height:8px;background:var(--glass-bg);border-radius:4px;outline:none;-webkit-appearance:none;border:1px solid var(--glass-border)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-radius:50%;cursor:pointer;box-shadow:0 0 10px var(--glow-color)}.toast-container{position:fixed;bottom:30px;right:30px;z-index:2000;display:flex;flex-direction:column;gap:10px;pointer-events:none}.toast{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));color:#fff;padding:16px 24px;border-radius:16px;font-weight:600;box-shadow:0 10px 40px var(--glow-color);transform:translateX(400px);opacity:0;transition:all .5s;pointer-events:all;display:flex;align-items:center;gap:10px}.toast.show{transform:translateX(0);opacity:1}.loading-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;color:var(--text-secondary)}.loader{width:60px;height:60px;border:3px solid var(--glass-border);border-top-color:var(--accent-primary);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:20px}@keyframes spin{to{transform:rotate(360deg)}}.proxy-container,.bypass-tool,.url-tools,.privacy-tools,.converters-tool,.games-module{animation:fadeIn .5s ease;height:100%}@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.proxy-toolbar{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.nav-buttons{display:flex;gap:8px}.tool-btn{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;color:var(--text-primary);cursor:pointer;transition:all .2s}.tool-btn:hover{background:var(--accent-primary);border-color:var(--accent-primary)}.address-bar-container{flex:1;min-width:200px}.address-bar-wrapper{display:flex;align-items:center;gap:10px;padding:10px 15px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px}.security-icon{font-size:1.2rem}.address-input{flex:1;background:transparent;border:none;color:var(--text-primary);font-size:1rem;outline:none}.go-btn{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--accent-primary);border:none;border-radius:10px;color:#fff;cursor:pointer}.proxy-iframe-container{position:relative;height:calc(100vh - var(--header-height) - 180px);min-height:500px;background:var(--bg-secondary);border-radius:16px;overflow:hidden;border:1px solid var(--glass-border)}.proxy-iframe{width:100%;height:100%;border:none;background:#fff}.proxy-error{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center}.proxy-error h3{margin-bottom:10px;color:var(--text-primary)}.proxy-error p{color:var(--text-secondary);margin-bottom:20px}.proxy-loading{position:absolute;inset:0;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}.bypass-output,.conv-output{background:rgba(0,0,0,0.3);border:1px solid var(--glass-border);border-radius:16px;padding:15px;min-height:120px;font-family:'Space Grotesk',monospace;word-wrap:break-word;white-space:pre-wrap;margin-bottom:15px}.converter-selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-bottom:20px}.conv-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;color:var(--text-secondary);cursor:pointer;transition:all .2s}.conv-btn:hover{border-color:var(--accent-primary);color:var(--text-primary)}.conv-btn.active{background:linear-gradient(135deg,var(--accent-primary),var(--accent-secondary));border-color:transparent;color:#fff}.conv-icon{font-size:1.5rem}.conv-name{font-size:.85rem;font-weight:500}.converter-body{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:start}@media(max-width:768px){.converter-body{grid-template-columns:1fr}.conv-arrows{transform:rotate(90deg);justify-self:center}}.conv-arrows{display:flex;align-items:center;justify-content:center}.arrow-btn{width:50px;height:50px;border-radius:50%;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-primary);font-size:1.5rem;cursor:pointer;transition:all .2s}.arrow-btn:hover{background:var(--accent-primary);border-color:var(--accent-primary);transform:rotate(180deg)}.conv-section label{display:block;margin-bottom:8px;font-weight:600;color:var(--text-secondary)}.conv-textarea{width:100%;min-height:150px}.conv-actions{display:flex;gap:10px;margin-top:10px}.conv-info{margin-top:20px;padding:15px;background:var(--glass-bg);border-radius:12px;color:var(--text-secondary);font-size:.9rem}.games-iframe-container{position:relative;height:calc(100vh - var(--header-height) - 140px);min-height:500px;background:var(--bg-secondary);border-radius:16px;overflow:hidden;border:1px solid var(--glass-border)}.games-iframe{width:100%;height:100%;border:none}.games-toolbar{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}.game-selector{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.game-option{padding:10px 20px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;color:var(--text-secondary);cursor:pointer;transition:all .2s}.game-option:hover,.game-option.active{border-color:var(--accent-primary);color:var(--text-primary);background:var(--glass-highlight)}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:15px}.info-item{background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:15px}.info-item label{display:block;font-size:.85rem;color:var(--text-secondary);margin-bottom:5px}.info-value{font-family:'Space Grotesk',monospace;font-size:1.1rem;font-weight:600}.input-group{display:flex;gap:10px;margin-bottom:15px;flex-wrap:wrap}.glass-input{flex:1;min-width:200px;padding:12px 15px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;color:var(--text-primary);font-size:1rem;outline:none;transition:all .3s}.glass-input:focus{border-color:var(--accent-primary);box-shadow:0 0 0 3px var(--glow-color)}.color-picker{width:50px;height:44px;padding:0;border:none;border-radius:10px;cursor:pointer;background:transparent}@media(max-width:1024px){.glass-sidebar{transform:translateX(-100%);transition:transform .3s}.glass-sidebar.open{transform:translateX(0)}.main-content{margin-left:0;padding:20px}.proxy-iframe-container,.games-iframe-container{height:calc(100vh - var(--header-height) - 160px)}}@media(max-width:768px){.glass-header{padding:0 20px}.brand-title{font-size:1.2rem}.proxy-toolbar{flex-direction:column;align-items:stretch}.mode-selector{justify-content:center}.stats-grid{grid-template-columns:repeat(2,1fr)}.setting-options{justify-content:center}}
+    </style>
+</head>
+<body>
+    <canvas id="bgCanvas"></canvas>
+    <div class="gradient-overlay"></div>
+    
+    <header class="glass-header">
+        <div class="brand">
+            <div class="brand-logo">AP</div>
+            <div class="brand-text">
+                <div class="brand-title">Azier Proxy</div>
+                <div class="brand-subtitle">Azier Productions | Made by Benjamin K.S</div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button class="glass-btn icon-only" onclick="ThemeManager.toggle()" title="Toggle Theme">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <button class="glass-btn icon-only" onclick="SettingsManager.open()" title="Settings">
+                <span>⚙️</span>
+            </button>
+        </div>
+    </header>
+    
+    <div class="layout">
+        <nav class="glass-sidebar" id="sidebar">
+            <div class="nav-section">
+                <div class="nav-label">Tools</div>
+                <button class="nav-item active" data-route="proxy" onclick="Router.navigate('proxy')">
+                    <span class="nav-icon">🌐</span>
+                    <span class="nav-text">Web Proxy</span>
+                </button>
+                <button class="nav-item" data-route="bypass" onclick="Router.navigate('bypass')">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Text Bypass</span>
+                </button>
+                <button class="nav-item" data-route="url" onclick="Router.navigate('url')">
+                    <span class="nav-icon">🔗</span>
+                    <span class="nav-text">URL Tools</span>
+                </button>
+                <button class="nav-item" data-route="privacy" onclick="Router.navigate('privacy')">
+                    <span class="nav-icon">🔒</span>
+                    <span class="nav-text">Privacy</span>
+                </button>
+                <button class="nav-item" data-route="convert" onclick="Router.navigate('convert')">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-text">Converters</span>
+                </button>
+                <button class="nav-item" data-route="games" onclick="Router.navigate('games')">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Games</span>
+                </button>
+            </div>
+            <div class="sidebar-footer">
+                <div class="made-by">Made by Benjamin K.S</div>
+                <div class="version">v3.0.0 - Iframe Edition</div>
+            </div>
+        </nav>
+        
+        <main class="main-content">
+            <div id="tool-container" class="tool-container">
+                <div class="loading-screen">
+                    <div class="loader"></div>
+                    <p>Loading Azier Proxy...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal" onclick="if(event.target===this)SettingsManager.close()">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="close-btn" onclick="SettingsManager.close()">×</button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <label>Theme Style</label>
+                    <div class="setting-options" id="themeOptions">
+                        <button class="option-btn active" onclick="ThemeManager.set('dark');updateActiveBtn(this,'themeOptions')">🌑 Dark</button>
+                        <button class="option-btn" onclick="ThemeManager.set('light');updateActiveBtn(this,'themeOptions')">☀️ Light</button>
+                        <button class="option-btn" onclick="ThemeManager.set('aurora');updateActiveBtn(this,'themeOptions')">🌌 Aurora</button>
+                        <button class="option-btn" onclick="ThemeManager.set('galaxy');updateActiveBtn(this,'themeOptions')">🌠 Galaxy</button>
+                        <button class="option-btn" onclick="ThemeManager.set('midnight');updateActiveBtn(this,'themeOptions')">🌃 Midnight</button>
+                        <button class="option-btn" onclick="ThemeManager.set('sunset');updateActiveBtn(this,'themeOptions')">🌅 Sunset</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Background Animation</label>
+                    <div class="setting-options" id="animOptions">
+                        <button class="option-btn active" onclick="AnimationSystem.setType('cyber');updateActiveBtn(this,'animOptions')">💠 Cyber</button>
+                        <button class="option-btn" onclick="AnimationSystem.setType('snow');updateActiveBtn(this,'animOptions')">❄️ Snow</button>
+                        <button class="option-btn" onclick="AnimationSystem.setType('rain');updateActiveBtn(this,'animOptions')">🌧️ Rain</button>
+                        <button class="option-btn" onclick="AnimationSystem.setType('galaxy');updateActiveBtn(this,'animOptions')">🌌 Galaxy</button>
+                        <button class="option-btn" onclick="AnimationSystem.setType('matrix');updateActiveBtn(this,'animOptions')">🟢 Matrix</button>
+                        <button class="option-btn" onclick="AnimationSystem.setType('fireflies');updateActiveBtn(this,'animOptions')">✨ Fireflies</button>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label>Animation Intensity: <span id="intensityValue">50%</span></label>
+                    <input type="range" id="intensitySlider" min="0" max="100" value="50" oninput="AnimationSystem.updateIntensity(this.value);document.getElementById('intensityValue').textContent=this.value+'%'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ============================================
+        // CORE SYSTEMS
+        // ============================================
+        
+        const AppState = {
+            theme: localStorage.getItem('ap_theme') || 'dark',
+            animation: localStorage.getItem('ap_anim') || 'cyber',
+            intensity: parseInt(localStorage.getItem('ap_intensity')) || 50,
+            proxyUrl: localStorage.getItem('ap_proxyUrl') || 'https://r.jina.ai/http://'
+        };
+
+        const ThemeManager = {
+            init() {
+                this.set(AppState.theme);
+            },
+            set(theme) {
+                AppState.theme = theme;
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('ap_theme', theme);
+                const icons = {dark:'🌙',light:'☀️',aurora:'🌌',galaxy:'🌠',midnight:'🌃',sunset:'🌅'};
+                document.getElementById('themeIcon').textContent = icons[theme] || '🌙';
+            },
+            toggle() {
+                const themes = ['dark','light','aurora','galaxy','midnight','sunset'];
+                this.set(themes[(themes.indexOf(AppState.theme)+1)%themes.length]);
+            }
+        };
+
+        const Toast = {
+            show(msg, type='success') {
+                const t = document.createElement('div');
+                t.className = 'toast show';
+                const icons = {success:'✓',error:'✕',warning:'⚠',info:'ℹ'};
+                t.innerHTML = `<span>${icons[type]||'•'}</span><span>${msg}</span>`;
+                document.getElementById('toastContainer').appendChild(t);
+                setTimeout(()=>t.remove(),3000);
+            }
+        };
+
+        const SettingsManager = {
+            open() { document.getElementById('settingsModal').classList.add('show'); },
+            close() { document.getElementById('settingsModal').classList.remove('show'); }
+        };
+
+        const Router = {
+            routes: {},
+            register(path,handler) { this.routes[path]=handler; },
+            navigate(path) {
+                document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+                document.querySelector(`[data-route="${path}"]`)?.classList.add('active');
+                if(this.routes[path]) this.routes[path]();
+            }
+        };
+
+        function updateActiveBtn(btn,containerId) {
+            document.getElementById(containerId).querySelectorAll('.option-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // ============================================
+        // ANIMATION SYSTEM
+        // ============================================
+        
+        const AnimationSystem = (function(){
+            let canvas,ctx,particles=[],animationId,type='cyber',intensity=50;
+            
+            const configs = {
+                snow:{count:150,color:'255,255,255',size:[2,6],speed:[0.5,2],gravity:true},
+                rain:{count:300,color:'174,194,224',size:[1,2],speed:[10,20],trail:true},
+                cyber:{count:80,color:'0,212,255',size:[2,4],speed:[0.5,1.5],connections:true},
+                galaxy:{count:200,color:'185,103,255',size:[1,3],orbit:true},
+                matrix:{count:50,color:'0,255,70',size:[14,14],speed:[3,8],chars:'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789',columns:true},
+                fireflies:{count:60,color:'255,200,100',size:[3,6],speed:[0.3,0.8],pulse:true}
+            };
+
+            class Particle {
+                constructor(t){
+                    this.type=t;
+                    this.reset();
+                }
+                reset(){
+                    const cfg=configs[this.type];
+                    if(this.type==='galaxy'){
+                        this.angle=Math.random()*Math.PI*2;
+                        this.radius=Math.random()*300+50;
+                        this.speed=Math.random()*0.02+0.005;
+                    }else if(this.type==='matrix'){
+                        this.x=Math.floor(Math.random()*(canvas.width/14))*14;
+                        this.y=Math.random()*-canvas.height;
+                        this.char=cfg.chars[Math.floor(Math.random()*cfg.chars.length)];
+                        this.speed=Math.random()*(cfg.speed[1]-cfg.speed[0])+cfg.speed[0];
+                    }else{
+                        this.x=Math.random()*canvas.width;
+                        this.y=Math.random()*canvas.height;
+                        if(this.type==='snow'||this.type==='rain')this.y=-50;
+                    }
+                    if(cfg.size)this.size=Math.random()*(cfg.size[1]-cfg.size[0])+cfg.size[0];
+                    if(cfg.speed&&this.type!=='matrix'){
+                        this.vx=(Math.random()-0.5)*(cfg.speed[1]-cfg.speed[0])+cfg.speed[0];
+                        this.vy=(Math.random()-0.5)*(cfg.speed[1]-cfg.speed[0])+cfg.speed[0];
+                    }
+                    if(cfg.pulse){
+                        this.alpha=Math.random();
+                        this.alphaDir=Math.random()*0.02+0.01;
+                    }
+                }
+                update(){
+                    const cfg=configs[this.type];
+                    switch(this.type){
+                        case'snow':this.y+=this.size*0.3;this.x+=Math.sin(this.y*0.01)*0.5;if(this.y>canvas.height)this.reset();break;
+                        case'rain':this.y+=this.vy;if(this.y>canvas.height)this.reset();break;
+                        case'cyber':this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width)this.vx*=-1;if(this.y<0||this.y>canvas.height)this.vy*=-1;break;
+                        case'galaxy':this.angle+=this.speed;this.x=canvas.width/2+Math.cos(this.angle)*this.radius;this.y=canvas.height/2+Math.sin(this.angle)*this.radius*0.6;break;
+                        case'matrix':this.y+=this.speed;if(this.y>canvas.height){this.y=-20;this.x=Math.floor(Math.random()*(canvas.width/14))*14;this.char=cfg.chars[Math.floor(Math.random()*cfg.chars.length)]}break;
+                        case'fireflies':this.x+=this.vx;this.y+=this.vy;this.alpha+=this.alphaDir;if(this.alpha>1){this.alpha=1;this.alphaDir=-Math.abs(this.alphaDir)}else if(this.alpha<0){this.alpha=0;this.alphaDir=Math.abs(this.alphaDir)}if(this.x<-50)this.x=canvas.width+50;if(this.x>canvas.width+50)this.x=-50;if(this.y<-50)this.y=canvas.height+50;if(this.y>canvas.height+50)this.y=-50;break;
+                    }
+                }
+                draw(){
+                    const cfg=configs[this.type],a=intensity/100;
+                    switch(this.type){
+                        case'snow':ctx.fillStyle=`rgba(${cfg.color},${0.8*a})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();break;
+                        case'rain':ctx.strokeStyle=`rgba(${cfg.color},${0.5*a})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(this.x,this.y);ctx.lineTo(this.x,this.y+20);ctx.stroke();break;
+                        case'cyber':ctx.shadowBlur=15;ctx.shadowColor=`rgb(${cfg.color})`;ctx.fillStyle=`rgba(${cfg.color},${a})`;ctx.fillRect(this.x,this.y,this.size,this.size);ctx.shadowBlur=0;break;
+                        case'galaxy':ctx.fillStyle=`rgba(${cfg.color},${(0.5+Math.random()*0.5)*a})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();break;
+                        case'matrix':ctx.font='14px monospace';const fade=Math.max(0,1-(this.y/canvas.height));ctx.fillStyle=`rgba(0,255,70,${fade*a})`;ctx.fillText(this.char,this.x,this.y);ctx.fillStyle=`rgba(0,255,70,${fade*a*0.3})`;ctx.fillText(this.char,this.x,this.y-14);break;
+                        case'fireflies':ctx.shadowBlur=20;ctx.shadowColor=`rgb(${cfg.color})`;ctx.fillStyle=`rgba(${cfg.color},${this.alpha*a})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;break;
+                    }
+                }
+            }
+
+            function drawConnections(){
+                const maxDist=150;
+                for(let i=0;i<particles.length;i++){
+                    let connections=0;
+                    for(let j=i+1;j<particles.length;j++){
+                        if(connections>=3)break;
+                        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+                        const dist=Math.sqrt(dx*dx+dy*dy);
+                        if(dist<maxDist){
+                            const alpha=(1-dist/maxDist)*(intensity/100)*0.5;
+                            ctx.strokeStyle=`rgba(0,212,255,${alpha})`;
+                            ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();
+                            connections++;
+                        }
+                    }
+                }
+            }
+
+            return{
+                init(){
+                    canvas=document.getElementById('bgCanvas');
+                    if(!canvas)return;
+                    ctx=canvas.getContext('2d');
+                    this.resize();
+                    window.addEventListener('resize',()=>this.resize());
+                    document.addEventListener('visibilitychange',()=>{
+                        if(document.hidden){cancelAnimationFrame(animationId);animationId=null}
+                        else if(!animationId)this.start();
+                    });
+                    this.setType(AppState.animation);
+                    this.start();
+                },
+                resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight},
+                setType(t){
+                    type=t;particles=[];
+                    const cfg=configs[t],count=Math.floor(cfg.count*(intensity/100));
+                    for(let i=0;i<count;i++)particles.push(new Particle(t));
+                },
+                updateIntensity(v){
+                    intensity=v;
+                    this.setType(type);
+                },
+                start(){
+                    if(animationId)return;
+                    const loop=()=>{
+                        ctx.clearRect(0,0,canvas.width,canvas.height);
+                        if(configs[type].connections)drawConnections();
+                        particles.forEach(p=>{p.update();p.draw()});
+                        animationId=requestAnimationFrame(loop);
+                    };
+                    loop();
+                }
+            };
+        })();
+
+        // ============================================
+        // PROXY TOOL (IFRAME-BASED)
+        // ============================================
+        
+        const ProxyTool = {
+            currentUrl: '',
+            history: JSON.parse(localStorage.getItem('ap_proxyHistory') || '[]'),
+            
+            render() {
+                return `<div class="proxy-container">
+                    <div class="glass-card proxy-toolbar">
+                        <div class="nav-buttons">
+                            <button class="tool-btn" onclick="ProxyTool.goBack()" title="Back">←</button>
+                            <button class="tool-btn" onclick="ProxyTool.goForward()" title="Forward">→</button>
+                            <button class="tool-btn" onclick="ProxyTool.reload()" title="Reload">↻</button>
+                            <button class="tool-btn" onclick="ProxyTool.home()" title="Home">⌂</button>
+                        </div>
+                        <div class="address-bar-container">
+                            <div class="address-bar-wrapper">
+                                <span class="security-icon" id="secIcon">🔒</span>
+                                <input type="text" class="address-input" id="proxyAddress" placeholder="Enter URL (e.g., google.com)" onkeypress="if(event.key==='Enter')ProxyTool.navigate()">
+                                <button class="go-btn" onclick="ProxyTool.navigate()">→</button>
+                            </div>
+                        </div>
+                        <div class="nav-buttons">
+                            <button class="tool-btn" onclick="ProxyTool.toggleFullscreen()" title="Fullscreen">⛶</button>
+                        </div>
+                    </div>
+                    <div class="proxy-iframe-container" id="proxyContainer">
+                        <div class="proxy-loading" id="proxyLoading" style="display:none;">
+                            <div class="loader"></div>
+                            <p>Loading...</p>
+                        </div>
+                        <iframe class="proxy-iframe" id="proxyFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-downloads" allow="fullscreen; autoplay; camera; microphone; display-capture; geolocation"></iframe>
+                        <div class="proxy-error" id="proxyError" style="display:none;">
+                            <h3>⚠️ Unable to Load</h3>
+                            <p>This site blocks iframe embedding (X-Frame-Options) or requires a proxy server.</p>
+                            <p style="font-size:0.9rem;margin-top:10px;">Try: reddit.com, wikipedia.org, example.com</p>
+                            <button class="glass-btn" onclick="ProxyTool.retry()" style="margin-top:15px;">Retry</button>
+                            <button class="glass-btn" onclick="window.open(ProxyTool.currentUrl,'_blank')" style="margin-top:10px;">Open in New Tab</button>
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            init() {
+                // Try to load last URL or home
+                if(this.history.length > 0) {
+                    this.loadUrl(this.history[this.history.length-1], false);
+                }
+            },
+
+            navigate() {
+                let url = document.getElementById('proxyAddress').value.trim();
+                if(!url) return;
+                
+                // Add protocol if missing
+                if(!url.match(/^https?:\/\//i)) {
+                    url = 'https://' + url;
+                }
+                
+                this.loadUrl(url, true);
+            },
+
+            loadUrl(url, addToHistory = true) {
+                this.currentUrl = url;
+                document.getElementById('proxyAddress').value = url;
+                document.getElementById('proxyLoading').style.display = 'flex';
+                document.getElementById('proxyError').style.display = 'none';
+                
+                const frame = document.getElementById('proxyFrame');
+                
+                // Try multiple methods
+                
+                // Method 1: Direct iframe (will fail for most sites due to X-Frame-Options)
+                frame.src = url;
+                
+                // Method 2: Using a CORS proxy service (replace with your own)
+                // frame.src = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+                
+                // Method 3: Using data URI with fetched content (limited)
+                
+                frame.onload = () => {
+                    document.getElementById('proxyLoading').style.display = 'none';
+                    document.getElementById('secIcon').textContent = '🔓';
+                    
+                    // Try to update title
+                    try {
+                        const title = frame.contentDocument?.title || url;
+                        document.title = `Azier Proxy | ${title}`;
+                    } catch(e) {
+                        // Cross-origin, can't access
+                    }
+                };
+                
+                frame.onerror = () => {
+                    document.getElementById('proxyLoading').style.display = 'none';
+                    document.getElementById('proxyError').style.display = 'flex';
+                };
+                
+                // Timeout for error detection
+                setTimeout(() => {
+                    if(document.getElementById('proxyLoading').style.display === 'flex') {
+                        // Check if frame actually loaded
+                        try {
+                            const loc = frame.contentWindow?.location?.href;
+                            if(!loc || loc === 'about:blank') {
+                                throw new Error('Blocked');
+                            }
+                        } catch(e) {
+                            // Cross-origin or blocked
+                            document.getElementById('proxyLoading').style.display = 'none';
+                            // Don't show error immediately, might still be loading
+                        }
+                    }
+                }, 5000);
+                
+                if(addToHistory) {
+                    this.history.push(url);
+                    if(this.history.length > 50) this.history.shift();
+                    localStorage.setItem('ap_proxyHistory', JSON.stringify(this.history));
+                }
+            },
+
+            goBack() {
+                if(this.history.length > 1) {
+                    this.history.pop();
+                    const prev = this.history[this.history.length-1];
+                    localStorage.setItem('ap_proxyHistory', JSON.stringify(this.history));
+                    this.loadUrl(prev, false);
+                }
+            },
+
+            goForward() {
+                // Would need forward history stack
+                Toast.show('Forward navigation requires history stack');
+            },
+
+            reload() {
+                if(this.currentUrl) {
+                    this.loadUrl(this.currentUrl, false);
+                }
+            },
+
+            home() {
+                this.loadUrl('https://www.google.com', true);
+            },
+
+            retry() {
+                if(this.currentUrl) {
+                    this.loadUrl(this.currentUrl, false);
+                }
+            },
+
+            toggleFullscreen() {
+                const container = document.getElementById('proxyContainer');
+                if(document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    container.requestFullscreen();
+                }
+            }
+        };
+
+        // ============================================
+        // GAMES TOOL (RACCOON GAMES EMBED)
+        // ============================================
+        
+        const GamesTool = {
+            gameUrls: {
+                raccoon: 'https://raccoon.games',
+                crazygames: 'https://www.crazygames.com',
+                poki: 'https://poki.com',
+                itch: 'https://itch.io/games/free',
+                coolmath: 'https://www.coolmathgames.com',
+                y8: 'https://www.y8.com',
+                kbh: 'https://kbhgames.com'
+            },
+            currentGame: 'raccoon',
+
+            render() {
+                return `<div class="games-module">
+                    <div class="glass-card">
+                        <div class="tool-header">
+                            <h2>🎮 Games</h2>
+                            <p class="tool-desc">Play games through iframe proxy</p>
+                        </div>
+                        
+                        <div class="game-selector">
+                            <button class="game-option ${this.currentGame==='raccoon'?'active':''}" onclick="GamesTool.load('raccoon')">🦝 Raccoon Games</button>
+                            <button class="game-option ${this.currentGame==='crazygames'?'active':''}" onclick="GamesTool.load('crazygames')">🎯 Crazy Games</button>
+                            <button class="game-option ${this.currentGame==='poki'?'active':''}" onclick="GamesTool.load('poki')">🎮 Poki</button>
+                            <button class="game-option ${this.currentGame==='itch'?'active':''}" onclick="GamesTool.load('itch')">🕹️ Itch.io</button>
+                            <button class="game-option ${this.currentGame==='coolmath'?'active':''}" onclick="GamesTool.load('coolmath')">🧮 Cool Math</button>
+                            <button class="game-option ${this.currentGame==='y8'?'active':''}" onclick="GamesTool.load('y8')">🎲 Y8 Games</button>
+                        </div>
+                        
+                        <div class="games-toolbar">
+                            <button class="glass-btn" onclick="GamesTool.reload()">🔄 Reload</button>
+                            <button class="glass-btn" onclick="GamesTool.fullscreen()">⛶ Fullscreen</button>
+                            <button class="glass-btn" onclick="window.open(GamesTool.gameUrls[GamesTool.currentGame], '_blank')">↗️ Open Direct</button>
+                        </div>
+                    </div>
+                    
+                    <div class="games-iframe-container" id="gamesContainer">
+                        <div class="proxy-loading" id="gamesLoading">
+                            <div class="loader"></div>
+                            <p>Loading games...</p>
+                        </div>
+                        <iframe class="games-iframe" id="gamesFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock allow-orientation-lock allow-presentation allow-downloads" allow="fullscreen; autoplay; camera; microphone; display-capture"></iframe>
+                        <div class="proxy-error" id="gamesError" style="display:none;">
+                            <h3>⚠️ Game Site Blocked</h3>
+                            <p>This gaming site blocks iframe embedding.</p>
+                            <button class="glass-btn" onclick="GamesTool.retry()">Retry</button>
+                            <button class="glass-btn" onclick="window.open(GamesTool.gameUrls[GamesTool.currentGame], '_blank')">Open in New Tab</button>
+                        </div>
+                    </div>
+                </div>`;
+            },
+
+            init() {
+                this.load(this.currentGame, false);
+            },
+
+            load(game, showToast = true) {
+                this.currentGame = game;
+                
+                // Update UI
+                document.querySelectorAll('.game-option').forEach(btn => {
+                    btn.classList.remove('active');
+                    if(btn.textContent.toLowerCase().includes(game.toLowerCase())) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                const url = this.gameUrls[game];
+                const frame = document.getElementById('gamesFrame');
+                const loading = document.getElementById('gamesLoading');
+                const error = document.getElementById('gamesError');
+                
+                loading.style.display = 'flex';
+                error.style.display = 'none';
+                
+                if(showToast) Toast.show(`Loading ${game}...`);
+                
+                // Load the game site
+                frame.src = url;
+                
+                frame.onload = () => {
+                    loading.style.display = 'none';
+                };
+                
+                frame.onerror = () => {
+                    loading.style.display = 'none';
+                    error.style.display = 'flex';
+                };
+                
+                // Some sites block iframes, so we have a timeout fallback
+                setTimeout(() => {
+                    if(loading.style.display === 'flex') {
+                        // Might be blocked, but let's wait longer
+                        setTimeout(() => {
+                            if(loading.style.display === 'flex') {
+                                // Probably blocked
+                                loading.style.display = 'none';
+                                // Don't show error immediately, user might see content
+                            }
+                        }, 5000);
+                    }
+                }, 3000);
+            },
+
+            reload() {
+                this.load(this.currentGame, false);
+            },
+
+            fullscreen() {
+                const container = document.getElementById('gamesContainer');
+                if(document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    container.requestFullscreen();
+                }
+            },
+
+            retry() {
+                this.load(this.currentGame, false);
+            }
+        };
+
+        // ============================================
+        // OTHER TOOLS
+        // ============================================
+        
+        const BypassTool = {
+            maps: {
+                basic:{'a':'а','e':'е','o':'о','p':'р','c':'с','x':'х','y':'у','A':'А','E':'Е','O':'О','P':'Р','C':'С','X':'Х','Y':'У','T':'Т','H':'Н','B':'В','M':'М'},
+                advanced:{'a':'а','e':'е','o':'о','p':'р','c':'с','x':'х','y':'у','A':'А','E':'Е','O':'О','P':'Р','C':'С','X':'Х','Y':'У','T':'Т','H':'Н','B':'В','M':'М','i':'і','j':'ј','s':'ѕ','d':'ԁ','I':'І','J':'Ј','S':'Ѕ','D':'Ԁ','K':'K'},
+                fullwidth:Object.fromEntries('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c,i)=>[c,String.fromCharCode(0xff41+(i<26?i:i-26+26))]))
+            },
+            mode: 'basic',
+            render() {
+                return `<div class="bypass-tool">
+                    <div class="glass-card">
+                        <div class="tool-header"><h2>📝 Text Bypasser</h2><p class="tool-desc">Convert text to visually identical Unicode</p></div>
+                        <div class="mode-selector">
+                            <button class="mode-btn ${this.mode==='basic'?'active':''}" onclick="BypassTool.setMode('basic')">Basic</button>
+                            <button class="mode-btn ${this.mode==='advanced'?'active':''}" onclick="BypassTool.setMode('advanced')">Advanced</button>
+                            <button class="mode-btn ${this.mode==='invisible'?'active':''}" onclick="BypassTool.setMode('invisible')">Invisible</button>
+                            <button class="mode-btn ${this.mode==='fullwidth'?'active':''}" onclick="BypassTool.setMode('fullwidth')">Fullwidth</button>
+                        </div>
+                        <div class="input-section">
+                            <label>Original Text</label>
+                            <textarea id="bypassInput" placeholder="Type text..." oninput="BypassTool.convert()"></textarea>
+                            <div class="input-actions">
+                                <button class="glass-btn" onclick="document.getElementById('bypassInput').value='';BypassTool.convert()">🗑️ Clear</button>
+                                <button class="glass-btn" onclick="navigator.clipboard.readText().then(t=>{document.getElementById('bypassInput').value=t;BypassTool.convert()})">📋 Paste</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:25px;">
+                            <label>Bypassed Output</label>
+                            <div class="bypass-output" id="bypassOutput">Result...</div>
+                            <button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('bypassOutput').textContent).then(()=>Toast.show('Copied!'))">📋 Copy</button>
+                        </div>
+                        <div class="stats-grid" style="margin-top:20px;">
+                            <div class="stat-box"><div class="stat-value" id="bypassReplaced">0</div><div class="stat-label">Replaced</div></div>
+                            <div class="stat-box"><div class="stat-value" id="bypassStrength">0%</div><div class="stat-label">Strength</div></div>
+                        </div>
+                    </div>
+                </div>`;
+            },
+            setMode(m){this.mode=m;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');this.convert()},
+            convert(){const t=document.getElementById('bypassInput').value;if(!t){document.getElementById('bypassOutput').textContent='Result...';document.getElementById('bypassReplaced').textContent='0';document.getElementById('bypassStrength').textContent='0%';return}let r='',c=0;if(this.mode==='invisible'){r=t.split('').join('\u2060');c=t.length}else if(this.mode==='zalgo'){r=t.split('').map(ch=>ch+Array(Math.floor(Math.random()*5)+2).fill(0).map(()=>['\u0300','\u0301','\u0302','\u0303','\u0304','\u0305','\u0306','\u0307','\u0308','\u0309','\u030A','\u030B','\u030C','\u030D','\u030E','\u030F'][Math.floor(Math.random()*16)]).join('')).join('');c=t.length}else{const m=this.maps[this.mode]||{};for(let ch of t){if(m[ch]){r+=m[ch];c++}else r+=ch}}document.getElementById('bypassOutput').textContent=r;document.getElementById('bypassReplaced').textContent=c;document.getElementById('bypassStrength').textContent=t.length?Math.round((c/t.length)*100)+'%':'0%'}
+        };
+
+        const ConvertersTool = {
+            converters: {
+                base64:{name:'Base64',icon:'🔐',enc:t=>btoa(unescape(encodeURIComponent(t))),dec:t=>{try{return decodeURIComponent(escape(atob(t)))}catch{return'Invalid'}}},
+                url:{name:'URL',icon:'🔗',enc:encodeURIComponent,dec:t=>{try{return decodeURIComponent(t)}catch{return'Invalid'}}},
+                html:{name:'HTML',icon:'🌐',enc:t=>t.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]),dec:t=>{const d=document.createElement('textarea');d.innerHTML=t;return d.value}},
+                binary:{name:'Binary',icon:'⚡',enc:t=>t.split('').map(c=>c.charCodeAt(0).toString(2).padStart(8,'0')).join(' '),dec:t=>t.replace(/\s/g,'').match(/.{1,8}/g)?.map(b=>String.fromCharCode(parseInt(b,2))).join('')||'Invalid'},
+                hex:{name:'Hex',icon:'🎨',enc:t=>t.split('').map(c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join(' '),dec:t=>{const h=t.replace(/\s/g,'');if(h.length%2)return'Invalid';return h.match(/.{1,2}/g)?.map(x=>String.fromCharCode(parseInt(x,16))).join('')||'Invalid'}},
+                rot13:{name:'ROT13',icon:'🔁',enc:t=>t.replace(/[a-zA-Z]/g,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26)),dec:function(t){return this.enc(t)}},
+                reverse:{name:'Reverse',icon:'↩️',enc:t=>t.split('').reverse().join(''),dec:t=>t.split('').reverse().join('')}
+            },
+            current: 'base64',
+            render() {
+                return `<div class="converters-tool">
+                    <div class="glass-card">
+                        <h2>⚡ Text Converters</h2>
+                        <div class="converter-selector">
+                            ${Object.entries(this.converters).map(([k,v])=>`<button class="conv-btn ${k===this.current?'active':''}" onclick="ConvertersTool.set('${k}')"><span class="conv-icon">${v.icon}</span><span class="conv-name">${v.name}</span></button>`).join('')}
+                        </div>
+                        <div class="converter-body">
+                            <div class="conv-section">
+                                <label>Input</label>
+                                <textarea class="conv-textarea" id="convInput" placeholder="Enter text..." oninput="ConvertersTool.update()"></textarea>
+                                <div class="conv-actions">
+                                    <button class="glass-btn" onclick="document.getElementById('convInput').value='';ConvertersTool.update()">Clear</button>
+                                    <button class="glass-btn" onclick="navigator.clipboard.readText().then(t=>{document.getElementById('convInput').value=t;ConvertersTool.update()})">Paste</button>
+                                </div>
+                            </div>
+                            <div class="conv-arrows"><button class="arrow-btn" onclick="ConvertersTool.swap()">⇄</button></div>
+                            <div class="conv-section">
+                                <label>Output</label>
+                                <textarea class="conv-textarea" id="convOutput" readonly placeholder="Result..."></textarea>
+                                <div class="conv-actions">
+                                    <button class="glass-btn primary" onclick="navigator.clipboard.writeText(document.getElementById('convOutput').value).then(()=>Toast.show('Copied!'))">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            },
+            set(k){this.current=k;document.querySelectorAll('.conv-btn').forEach(b=>b.classList.remove('active'));event.target.closest('.conv-btn').classList.add('active');this.update()},
+            update(){const i=document.getElementById('convInput').value;document.getElementById('convOutput').value=i?this.converters[this.current].enc(i):''},
+            swap(){const i=document.getElementById('convInput'),o=document.getElementById('convOutput');const d=this.converters[this.current].dec(o.value);i.value=o.value;o.value=d||''}
+        };
+
+        const PrivacyTool = {
+            render() {
+                return `<div class="privacy-tools">
+                    <div class="glass-card">
+                        <h2>🌍 Your Information</h2>
+                        <div class="info-grid">
+                            <div class="info-item"><label>User Agent</label><div class="info-value" style="font-size:0.8rem;word-break:break-all">${navigator.userAgent}</div></div>
+                            <div class="info-item"><label>Platform</label><div class="info-value">${navigator.platform}</div></div>
+                            <div class="info-item"><label>Language</label><div class="info-value">${navigator.language}</div></div>
+                            <div class="info-item"><label>Online</label><div class="info-value">${navigator.onLine?'Yes':'No'}</div></div>
+                        </div>
+                        <button class="glass-btn" onclick="PrivacyTool.getIP()" style="margin-top:15px;">🔄 Check IP</button>
+                        <div id="ipDisplay" style="margin-top:15px;"></div>
+                    </div>
+                </div>`;
+            },
+            async getIP() {
+                Toast.show('Fetching IP...','info');
+                try {
+                    const res = await fetch('https://ipapi.co/json/');
+                    const data = await res.json();
+                    document.getElementById('ipDisplay').innerHTML = `<div class="info-grid"><div class="info-item"><label>IP Address</label><div class="info-value">${data.ip}</div></div><div class="info-item"><label>Location</label><div class="info-value">${data.city}, ${data.country}</div></div></div>`;
+                    Toast.show('IP loaded!');
+                } catch {
+                    Toast.show('Failed to fetch IP','error');
+                }
+            }
+        };
+
+        const UrlTool = {
+            render() {
+                return `<div class="url-tools">
+                    <div class="glass-card">
+                        <h2>📱 QR Code Generator</h2>
+                        <div class="input-group">
+                            <input type="text" id="qrText" class="glass-input" placeholder="Enter text or URL...">
+                            <input type="color" id="qrColor" value="#667eea" class="color-picker">
+                            <button class="glass-btn" onclick="UrlTool.generateQR()">Generate</button>
+                        </div>
+                        <div id="qrResult" style="display:none;margin-top:20px;text-align:center;">
+                            <img id="qrImg" style="border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.3);max-width:250px;">
+                        </div>
+                    </div>
+                </div>`;
+            },
+            generateQR() {
+                const text = document.getElementById('qrText').value;
+                const color = document.getElementById('qrColor').value.replace('#','');
+                if(!text) return;
+                document.getElementById('qrResult').style.display = 'block';
+                document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(text)}&color=${color}`;
+            }
+        };
+
+        // ============================================
+        // ROUTER SETUP
+        // ============================================
+        
+        Router.register('proxy', () => {
+            document.getElementById('tool-container').innerHTML = ProxyTool.render();
+            ProxyTool.init();
+        });
+        
+        Router.register('bypass', () => {
+            document.getElementById('tool-container').innerHTML = BypassTool.render();
+        });
+        
+        Router.register('url', () => {
+            document.getElementById('tool-container').innerHTML = UrlTool.render();
+        });
+        
+        Router.register('privacy', () => {
+            document.getElementById('tool-container').innerHTML = PrivacyTool.render();
+        });
+        
+        Router.register('convert', () => {
+            document.getElementById('tool-container').innerHTML = ConvertersTool.render();
+        });
+        
+        Router.register('games', () => {
+            document.getElementById('tool-container').innerHTML = GamesTool.render();
+            GamesTool.init();
+        });
+
+        // ============================================
+        // INIT
+        // ============================================
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            ThemeManager.init();
+            AnimationSystem.init();
+            setTimeout(() => Router.navigate('proxy'), 100);
+        });
+
+        document.addEventListener('keydown', e => {
+            if(e.key === 'Escape') SettingsManager.close();
+        });
+    </script>
+</body>
+</html>
